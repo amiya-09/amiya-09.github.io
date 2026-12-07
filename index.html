@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Amiya Singh - Full-stack Web3 Developer and Open-Source Contributor">
+    <meta name="description" content="Amiya Singh - Backend Software Engineer (Java, Spring Boot, Kafka, PostgreSQL, Redis)">
     <meta name="theme-color" content="#000000">
     <title>Amiya Singh - Portfolio</title>
     <style>
@@ -935,191 +935,313 @@
                 font-size: 0.7rem;
             }
         }
+
+        /* --- additions: focus, status, compact projects, mobile nav --- */
+        a:focus-visible, button:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 3px;
+            border-radius: 4px;
+        }
+        .skip-link {
+            position: absolute; left: -999px; top: 0;
+            background: var(--accent); color: #fff; padding: 0.6rem 1rem; z-index: 2000; border-radius: 0 0 6px 0;
+        }
+        .skip-link:focus { left: 0; }
+        .sub-heading {
+            font-size: 1.05rem; font-weight: 700; margin: 2.5rem 0 0.4rem; color: var(--text-primary);
+        }
+        .sub-heading:first-of-type { margin-top: 0.5rem; }
+        .sub-note { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1.2rem; }
+        .status {
+            display: inline-block; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase;
+            padding: 0.2rem 0.55rem; border-radius: 999px; border: 1px solid var(--border);
+            color: var(--text-secondary); background: var(--bg-primary); margin-bottom: 0.75rem; align-self: flex-start;
+        }
+        .status.ok { color: #0a7d3c; border-color: #0a7d3c; }
+        .status.design { color: #9a5b00; border-color: #c27a00; }
+        html.dark-mode .status.ok { color: #4ade80; border-color: #4ade80; }
+        html.dark-mode .status.design { color: #fbbf24; border-color: #fbbf24; }
+        .project-role { font-size: 0.88rem; color: var(--text-secondary); margin: -0.25rem 0 0.75rem; }
+        .project-role strong { color: var(--text-primary); }
+        .private-note { font-size: 0.82rem; color: var(--text-tertiary); font-style: italic; margin-top: auto; padding-top: 1rem; }
+        .more-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+        .more-item {
+            padding: 1.1rem 1.2rem; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-secondary);
+            display: flex; flex-direction: column; gap: 0.35rem;
+        }
+        .more-item h4 { font-size: 1rem; }
+        .more-item p { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.55; }
+        .more-item .meta { font-size: 0.78rem; color: var(--text-tertiary); }
+        .more-item .links { display: flex; gap: 0.9rem; flex-wrap: wrap; margin-top: auto; padding-top: 0.3rem; }
+        .more-item .links a { font-size: 0.85rem; font-weight: 600; color: var(--accent); }
+        .flag { font-size: 0.82rem; color: var(--text-tertiary); }
+        @media (max-width: 768px) {
+            .nav-links {
+                flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; max-width: 100%;
+                -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 2px;
+            }
+            .nav-links::-webkit-scrollbar { display: none; }
+            .nav-link { white-space: nowrap; }
+            .project-card { padding: 1.4rem; }
+            .contact-links { flex-wrap: wrap; }
+        }
     </style>
 </head>
 <body>
-<body>
-    <nav>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <nav aria-label="Primary">
         <div class="nav-container">
-            <a href="#" class="nav-brand">Amiya Singh</a>
+            <a href="#top" class="nav-brand">Amiya Singh</a>
             <div class="nav-links">
-                <a href="resume.pdf" target="_blank" class="nav-link resume-btn">Resume</a>
-                <a href="#education" class="nav-link">Education</a>
-                <a href="#skills" class="nav-link">Skills</a>
+                <a href="resume.pdf" target="_blank" rel="noopener" class="nav-link resume-btn" aria-label="Open resume PDF in a new tab">Resume (PDF)</a>
                 <a href="#experience" class="nav-link">Experience</a>
                 <a href="#projects" class="nav-link">Projects</a>
+                <a href="#skills" class="nav-link">Skills</a>
+                <a href="#education" class="nav-link">Education</a>
                 <a href="#positions" class="nav-link">Positions</a>
                 <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
-                    <span id="themeIcon">&#9790;</span>
+                    <span id="themeIcon" aria-hidden="true">&#9790;</span>
                 </button>
             </div>
         </div>
     </nav>
 
-    <header>
+    <header id="top">
         <div class="hero">
             <div class="hero-content">
                 <h1>Amiya Singh</h1>
                 <p class="subtitle">Backend Software Engineer</p>
-                <p class="hero-description">I'm a backend engineer who builds event-driven microservices, distributed payment systems and scalable REST APIs. I mostly work with Java, Spring Boot, Node.js, Kafka, PostgreSQL and Redis.</p>
+                <p class="hero-description">I build backend systems: payment flows, event-driven services and REST APIs, mostly in Java and Spring Boot, plus Node.js and TypeScript, with PostgreSQL, Redis and Kafka. I'm a final-year B.Tech student at LNMIIT Jaipur, graduating in 2027.</p>
                 <div class="contact-links">
                     <a href="mailto:singhamiya9@gmail.com">singhamiya9@gmail.com</a>
                     <a href="https://www.linkedin.com/in/singhamiy" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                    <a href="https://github.com/amiya-09" target="_blank" rel="noopener noreferrer">Github</a>
+                    <a href="https://github.com/amiya-09" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    <a href="resume.pdf" download="Amiya_Singh_Resume.pdf">Download resume</a>
                 </div>
             </div>
             <div class="hero-photo">
                 <div class="photo-frame">
-                    <img src="image.webp" alt="Amiya Singh" />
-                    <div class="accent-bar"></div>
+                    <img src="image.webp" alt="Portrait of Amiya Singh" width="600" height="800" />
+                    <div class="accent-bar" aria-hidden="true"></div>
                 </div>
             </div>
         </div>
     </header>
 
-    <main>
-        <section id="education">
-            <h2>Education</h2>
+    <main id="main">
+        <section id="experience" aria-labelledby="h-exp">
+            <h2 id="h-exp">Experience</h2>
+            <p class="section-subtitle">Internships</p>
+            <div class="section-grid">
+                <div class="experience-item">
+                    <div class="exp-header">
+                        <div>
+                            <div class="exp-title">ZeTheta Algorithms Pvt. Ltd. · Software Engineer Intern</div>
+                            <div class="exp-type">Remote</div>
+                        </div>
+                        <div class="exp-date">Jul 2026 – Sep 2026</div>
+                    </div>
+                    <ul class="exp-list">
+                        <li>Built a 3-tier transaction matching engine (exact, fuzzy and rule-based) that automated reconciliation for 1,000+ integration records at an 89% match rate.</li>
+                        <li>Built a Kafka-based fraud detection pipeline with rule-based risk scoring for sub-100ms transaction analysis.</li>
+                        <li>Modelled a 50-shard database topology from first-principles throughput math to sustain 12,000+ TPS, correcting an initial 4-shard underestimate.</li>
+                        <li>Designed and specified an Open Banking API Gateway: 20+ OpenAPI specifications with OAuth 2.0 authentication and consent management for third-party financial integrations.</li>
+                    </ul>
+                </div>
+                <div class="experience-item">
+                    <div class="exp-header">
+                        <div>
+                            <div class="exp-title">FlyRank AI · Backend AI Engineer Intern</div>
+                            <div class="exp-type">Remote</div>
+                        </div>
+                        <div class="exp-date">Jul 2026 – Aug 2026</div>
+                    </div>
+                    <ul class="exp-list">
+                        <li>Built a multi-tenant lead capture platform with rate-limited REST APIs and Redis caching, supporting 100+ isolated tenants at 1,000+ requests a minute.</li>
+                        <li>Built an AI semantic image retrieval pipeline with asynchronous processing, Redis caching and BullMQ job queues, cutting inference latency by 45% across 10K+ images.</li>
+                        <li>Built a distributed campaign scheduling system that handles 5,000+ publishing jobs a day at 99.9% execution reliability, using idempotent processing and durable scheduling.</li>
+                        <li>Implemented transactional Stripe webhook handling for a SaaS billing platform processing 10K+ monthly events, with exactly-once processing.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" aria-labelledby="h-proj">
+            <h2 id="h-proj">Projects</h2>
+            <p class="section-subtitle">Backend work first; smaller builds at the end</p>
+
+            <h3 class="sub-heading">Featured backend projects</h3>
+            <div class="projects-grid">
+                <article class="project-card">
+                    <span class="status ok">Personal project · Nov 2026</span>
+                    <h3 class="project-name">Distributed Payment Gateway</h3>
+                    <div class="project-tech"><span class="tech-badge">Java</span><span class="tech-badge">Spring Boot</span><span class="tech-badge">PostgreSQL</span><span class="tech-badge">Kafka</span><span class="tech-badge">Redis</span><span class="tech-badge">Spring Security</span></div>
+                    <p class="project-role"><strong>My contribution:</strong> Designed and built the whole service on my own.</p>
+                    <div class="project-desc"><ul><li>Razorpay-style gateway with pluggable Strategy-pattern adapters for Card, UPI and Net Banking payments.</li><li>Transactional outbox publishing to Kafka, Redis-backed idempotency keys to prevent double charges, and a nightly settlement job.</li><li>Webhook delivery signed with HMAC-SHA256, with retries and a dead-letter queue.</li><li>Card vault using AES envelope encryption.</li></ul></div>
+                    <div class="project-links"><a href="https://github.com/amiya-09/Payment-Gateway" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="Distributed Payment Gateway: GitHub (opens in new tab)">GitHub</a></div>
+                </article>
+                <article class="project-card">
+                    <span class="status ok">Razorpay AI Buildathon 2026</span>
+                    <h3 class="project-name">AI Finance Controller: Multi-Source Reconciliation</h3>
+                    <div class="project-tech"><span class="tech-badge">Python</span><span class="tech-badge">RapidFuzz</span><span class="tech-badge">Pydantic</span><span class="tech-badge">Groq LLM</span><span class="tech-badge">pytest</span></div>
+                    
+                    <div class="project-desc"><ul><li>Reconciles transactions across an internal ledger, bank settlements and gateway reports, modelled on the shape of Razorpay&#39;s Settlement Recon API.</li><li>Deterministic matching tiers resolve most records. An LLM reasoning layer handles only the genuinely ambiguous ones.</li></ul></div>
+                    <div class="project-links"><a href="https://github.com/amiya-09/razorpay-reconciliation-engine" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="AI Finance Controller: Multi-Source Reconciliation: GitHub (opens in new tab)">GitHub</a></div>
+                </article>
+                <article class="project-card">
+                    <span class="status ok">Personal project · Jun 2026</span>
+                    <h3 class="project-name">RentFlo</h3>
+                    <div class="project-tech"><span class="tech-badge">Node.js</span><span class="tech-badge">TypeScript</span><span class="tech-badge">PostgreSQL</span><span class="tech-badge">Redis</span><span class="tech-badge">Docker</span><span class="tech-badge">Razorpay Sandbox</span></div>
+                    
+                    <div class="project-desc"><ul><li>Property management platform covering tenant onboarding, leases, rent collection and maintenance workflows.</li><li>Normalized PostgreSQL schema with 15+ entities. 40+ REST APIs secured with JWT and role-based access control.</li></ul></div>
+                    <p class="private-note">Repository not public</p>
+                </article>
+                <article class="project-card">
+                    <span class="status ok">AI product</span>
+                    <h3 class="project-name">Cerebrix</h3>
+                    <div class="project-tech"><span class="tech-badge">FastAPI</span><span class="tech-badge">React</span><span class="tech-badge">Supabase</span><span class="tech-badge">ChromaDB</span><span class="tech-badge">Groq</span><span class="tech-badge">Telegram Bot</span></div>
+                    
+                    <div class="project-desc"><ul><li>An AI command centre for customer-facing teams. It answers support chats from a knowledge base using vector search with ChromaDB.</li><li>When the AI isn&#39;t confident, it escalates the conversation to a human review queue. Also has a Telegram bot interface.</li></ul></div>
+                    <div class="project-links"><a href="https://github.com/amiya-09/Cerebrix" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="Cerebrix: GitHub (opens in new tab)">GitHub</a></div>
+                </article>
+                <article class="project-card">
+                    <span class="status ok">AI product</span>
+                    <h3 class="project-name">AI Sales Follow-up CRM</h3>
+                    <div class="project-tech"><span class="tech-badge">Next.js</span><span class="tech-badge">NextAuth</span><span class="tech-badge">PostgreSQL</span><span class="tech-badge">Groq / OpenAI</span></div>
+                    
+                    <div class="project-desc"><ul><li>Syncs a founder&#39;s Gmail inbox, summarizes each lead&#39;s history and extracts sentiment and next steps.</li><li>Drafts replies with AI and ranks leads by urgency. The founder reviews and approves each reply before it&#39;s sent through Gmail.</li></ul></div>
+                    <div class="project-links"><a href="https://github.com/amiya-09/AI-Sales-Founder-Follow-up-CRM" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="AI Sales Follow-up CRM: GitHub (opens in new tab)">GitHub</a></div>
+                </article>
+            </div>
+
+            <h3 class="sub-heading">FlyRank AI internship capstones</h3>
+            <p class="sub-note">Built during my FlyRank AI internship. The code is private company work, so there are no public links.</p>
+            <div class="projects-grid">
+                <article class="project-card">
+                    <span class="status ok">Implemented</span>
+                    <h3 class="project-name">Multi-Tenant Lead-Capture Platform</h3>
+                    <div class="project-tech"><span class="tech-badge">TypeScript</span><span class="tech-badge">Node.js</span><span class="tech-badge">Express</span><span class="tech-badge">PostgreSQL</span><span class="tech-badge">Zod</span><span class="tech-badge">Redis</span></div>
+                    <p class="project-role"><strong>My contribution:</strong> Built rate-limited REST APIs and Redis caching for 100+ isolated tenants.</p>
+                    <div class="project-desc"><ul><li>Embeddable website forms that let businesses collect submissions and manage leads.</li><li>Public form submissions are kept separate from owner and admin actions.</li></ul></div>
+                    <p class="private-note">Private repository</p>
+                </article>
+                <article class="project-card">
+                    <span class="status ok">Implemented</span>
+                    <h3 class="project-name">Semantic Image Retrieval &amp; Context Matching</h3>
+                    <div class="project-tech"><span class="tech-badge">TypeScript</span><span class="tech-badge">Node.js</span><span class="tech-badge">PostgreSQL</span><span class="tech-badge">Prisma</span><span class="tech-badge">Zod</span><span class="tech-badge">BullMQ</span><span class="tech-badge">Redis</span></div>
+                    <p class="project-role"><strong>My contribution:</strong> Built the async processing pipeline with BullMQ queues and Redis caching (45% lower inference latency across 10K+ images).</p>
+                    <div class="project-desc"><ul><li>Analyses images with vision AI and matches them to relevant post content.</li></ul></div>
+                    <p class="private-note">Private repository</p>
+                </article>
+                <article class="project-card">
+                    <span class="status ok">Implemented</span>
+                    <h3 class="project-name">Distributed Campaign Scheduler</h3>
+                    <div class="project-tech"><span class="tech-badge">TypeScript</span><span class="tech-badge">Node.js</span><span class="tech-badge">PostgreSQL</span><span class="tech-badge">Background workers</span></div>
+                    <p class="project-role"><strong>My contribution:</strong> Built idempotent, durable job scheduling for 5,000+ publishing jobs a day at 99.9% reliability.</p>
+                    <div class="project-desc"><ul><li>Prepares and schedules social posts across multiple platforms through per-platform adapters.</li></ul></div>
+                    <p class="private-note">Private repository</p>
+                </article>
+                <article class="project-card">
+                    <span class="status ok">Implemented</span>
+                    <h3 class="project-name">Usage Metering &amp; Billing Engine</h3>
+                    <div class="project-tech"><span class="tech-badge">Stripe webhooks</span></div>
+                    <p class="project-role"><strong>My contribution:</strong> Implemented transactional Stripe webhook handling with exactly-once processing for 10K+ monthly events.</p>
+                    <div class="project-desc"><ul><li>Records product usage and turns it into billable amounts.</li></ul></div>
+                    <p class="private-note">Private repository</p>
+                </article>
+            </div>
+
+            <h3 class="sub-heading">ZeTheta Algorithms internship work</h3>
+            <p class="sub-note">Fintech systems from my ZeTheta internship. Each card shows whether it was implemented or design work.</p>
+            <div class="projects-grid">
+                <article class="project-card">
+                    <span class="status design">Design / capacity planning</span>
+                    <h3 class="project-name">High-Throughput Transaction Processing Design</h3>
+                    <div class="project-tech"><span class="tech-badge">Sharding</span><span class="tech-badge">Capacity planning</span><span class="tech-badge">PostgreSQL</span></div>
+                    <p class="project-role"><strong>My contribution:</strong> Modelled the throughput math myself.</p>
+                    <div class="project-desc"><ul><li>Sized a 50-shard database topology to sustain 12,000+ TPS, replacing an initial 4-shard estimate that was too low.</li></ul></div>
+                    <p class="private-note">Internal work, no public link</p>
+                </article>
+                <article class="project-card">
+                    <span class="status ok">Implemented</span>
+                    <h3 class="project-name">Reconciliation Engine</h3>
+                    
+                    <p class="project-role"><strong>My contribution:</strong> Built the 3-tier matching engine (exact, fuzzy and rule-based).</p>
+                    <div class="project-desc"><ul><li>Compares internal payment records with bank statements, matches transactions and surfaces exceptions.</li><li>89% match rate across 1,000+ integration records.</li></ul></div>
+                    <p class="private-note">Internal work, no public link</p>
+                </article>
+                <article class="project-card">
+                    <span class="status ok">Implemented</span>
+                    <h3 class="project-name">Real-Time Fraud Detection Microservice</h3>
+                    <div class="project-tech"><span class="tech-badge">Java</span><span class="tech-badge">Spring Boot</span><span class="tech-badge">Kafka</span><span class="tech-badge">PostgreSQL</span><span class="tech-badge">Redis</span></div>
+                    <p class="project-role"><strong>My contribution:</strong> Built the Kafka pipeline and the rule-based risk scoring.</p>
+                    <div class="project-desc"><ul><li>Evaluates transaction activity and flags suspicious behaviour for review, analysing each transaction in under 100ms.</li></ul></div>
+                    <p class="private-note">Internal work, no public link</p>
+                </article>
+                <article class="project-card">
+                    <span class="status design">Design / specification</span>
+                    <h3 class="project-name">Open Banking API Gateway &amp; Developer Portal</h3>
+                    <div class="project-tech"><span class="tech-badge">OAuth 2.0</span><span class="tech-badge">FAPI</span><span class="tech-badge">OpenAPI 3.0</span></div>
+                    <p class="project-role"><strong>My contribution:</strong> Wrote the API specifications and security design.</p>
+                    <div class="project-desc"><ul><li>Specified 20+ OpenAPI definitions for secure banking APIs, with OAuth 2.0/FAPI authentication and consent management.</li><li>Also covered the sandbox and developer documentation design.</li></ul></div>
+                    <p class="private-note">Design work, no public link</p>
+                </article>
+            </div>
+
+            <h3 class="sub-heading">More projects</h3>
+            <div class="more-grid">
+                <article class="more-item"><h4>DevTinder</h4><p>A Tinder-style app where developers find and connect with each other. JWT auth, profiles and connection requests.</p><span class="meta">React · Redux Toolkit · Tailwind · Node.js · Express · MongoDB</span><div class="links"><a href="https://github.com/amiya-09/devTinder-web" target="_blank" rel="noopener noreferrer" aria-label="DevTinder: Frontend (opens in new tab)">Frontend ↗</a><a href="https://github.com/amiya-09/devTinder" target="_blank" rel="noopener noreferrer" aria-label="DevTinder: Backend (opens in new tab)">Backend ↗</a></div></article>
+                <article class="more-item"><h4>Placement Cold Email Agent</h4><p>Add a company and job description, and AI drafts a cold email. You review and approve it, it sends from your Gmail, then tracks opens and replies.</p><span class="meta">Next.js · Supabase · OpenAI · Gmail API</span><div class="links"><a href="https://github.com/amiya-09/placement-ColdEmail-agent" target="_blank" rel="noopener noreferrer" aria-label="Placement Cold Email Agent: GitHub (opens in new tab)">GitHub ↗</a></div></article>
+                <article class="more-item"><h4>Expense Splitter</h4><p>A Splitwise-style app that works out who owes whom in a group, with debt simplification.</p><span class="meta">Java · Spring Boot · Spring Data JPA · PostgreSQL</span><div class="links"><a href="https://github.com/amiya-09/Expense-Splitter" target="_blank" rel="noopener noreferrer" aria-label="Expense Splitter: GitHub (opens in new tab)">GitHub ↗</a></div></article>
+                <article class="more-item"><h4>NetflixGPT</h4><p>A Netflix-style movie browser with Firebase auth and GPT-powered movie search on TMDB data.</p><span class="meta">React · Redux · Firebase · TMDB API</span><div class="links"><a href="https://github.com/amiya-09/netflix-gpt" target="_blank" rel="noopener noreferrer" aria-label="NetflixGPT: GitHub (opens in new tab)">GitHub ↗</a></div></article>
+                <article class="more-item"><h4>YouTube Clone</h4><p>A YouTube-style video browsing interface.</p><span class="meta">React · Redux Toolkit</span><div class="links"><a href="https://github.com/amiya-09/youtube" target="_blank" rel="noopener noreferrer" aria-label="YouTube Clone: GitHub (opens in new tab)">GitHub ↗</a></div></article>
+                <article class="more-item"><h4>Terms</h4><p>Team hackathon project for Flip the Switch and the PayPal AI hackathon.</p><span class="meta">Hackathon</span></article>
+                <article class="more-item"><h4>Blast Radius</h4><p>Team hackathon project for Flip the Switch and the PayPal AI hackathon.</p><span class="meta">Hackathon</span></article>
+            </div>
+        </section>
+
+        <section id="skills" aria-labelledby="h-skills">
+            <h2 id="h-skills">Technical Skills</h2>
+            <p class="section-subtitle">Technologies and Tools</p>
+            <div class="skills-grid">
+                <div class="skill-category"><h3>Languages</h3><div class="skill-items"><span class="skill-tag">Java</span><span class="skill-tag">C++</span><span class="skill-tag">TypeScript</span><span class="skill-tag">JavaScript</span><span class="skill-tag">Python</span><span class="skill-tag">SQL</span></div></div>
+                <div class="skill-category"><h3>Backend</h3><div class="skill-items"><span class="skill-tag">Spring Boot</span><span class="skill-tag">Spring Security</span><span class="skill-tag">Spring Data JPA</span><span class="skill-tag">Node.js</span><span class="skill-tag">Express.js</span><span class="skill-tag">FastAPI</span></div></div>
+                <div class="skill-category"><h3>Data and Messaging</h3><div class="skill-items"><span class="skill-tag">PostgreSQL</span><span class="skill-tag">Redis</span><span class="skill-tag">Apache Kafka</span><span class="skill-tag">BullMQ</span><span class="skill-tag">Prisma</span><span class="skill-tag">MongoDB</span></div></div>
+                <div class="skill-category"><h3>Tools and Infrastructure</h3><div class="skill-items"><span class="skill-tag">Git</span><span class="skill-tag">Docker</span><span class="skill-tag">Kubernetes</span><span class="skill-tag">GitHub Actions</span><span class="skill-tag">Postman</span><span class="skill-tag">JMeter</span><span class="skill-tag">Prometheus</span><span class="skill-tag">Grafana</span></div></div>
+                <div class="skill-category"><h3>Backend Concepts</h3><div class="skill-items"><span class="skill-tag">REST APIs</span><span class="skill-tag">Microservices</span><span class="skill-tag">Event-Driven Architecture</span><span class="skill-tag">Idempotency</span><span class="skill-tag">Transactional Outbox</span><span class="skill-tag">Rate Limiting</span><span class="skill-tag">Distributed Locks</span><span class="skill-tag">Circuit Breakers</span><span class="skill-tag">Observability</span></div></div>
+                <div class="skill-category"><h3>Frontend and AI</h3><div class="skill-items"><span class="skill-tag">React</span><span class="skill-tag">Tailwind CSS</span><span class="skill-tag">AI Agents</span><span class="skill-tag">LLM integration</span></div></div>
+            </div>
+        </section>
+
+        <section id="education" aria-labelledby="h-edu">
+            <h2 id="h-edu">Education</h2>
             <p class="section-subtitle">Academic Background</p>
             <div class="section-grid">
                 <div class="education-item">
                     <div class="edu-header">
                         <div>
-                            <div class="edu-school">The LNM Institute of Information Technology, Jaipur, India</div>
-                            <div class="edu-degree">B.Tech. in Computer and Communication Engineering</div>
+                            <div class="edu-school">The LNM Institute of Information Technology, Jaipur</div>
+                            <div class="edu-degree">B.Tech in Computer and Communication Engineering · Coursework: OS, OOP, DBMS, Computer Networks, DSA</div>
                         </div>
-                        <div class="edu-date">2023 - 2027</div>
+                        <div class="edu-date">2023 – 2027</div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section id="skills">
-            <h2>Technical Skills</h2>
-            <p class="section-subtitle">Technologies and Tools</p>
-            <div class="skills-grid">
-<div class="skill-category"><h3>Languages</h3><div class="skill-items"><span class="skill-tag">Java</span><span class="skill-tag">C++</span><span class="skill-tag">JavaScript</span><span class="skill-tag">TypeScript</span><span class="skill-tag">Python</span><span class="skill-tag">SQL</span></div></div>
-<div class="skill-category"><h3>Frameworks and Libraries</h3><div class="skill-items"><span class="skill-tag">Spring Boot</span><span class="skill-tag">Spring Cloud Config</span><span class="skill-tag">Node.js</span><span class="skill-tag">Express.js</span><span class="skill-tag">React</span><span class="skill-tag">Tailwind CSS</span></div></div>
-<div class="skill-category"><h3>Databases and Messaging</h3><div class="skill-items"><span class="skill-tag">PostgreSQL</span><span class="skill-tag">Redis</span><span class="skill-tag">Apache Kafka</span><span class="skill-tag">BullMQ</span><span class="skill-tag">Prisma</span></div></div>
-<div class="skill-category"><h3>Tools and Infrastructure</h3><div class="skill-items"><span class="skill-tag">Git</span><span class="skill-tag">GitHub</span><span class="skill-tag">Docker</span><span class="skill-tag">Kubernetes</span><span class="skill-tag">GKE</span><span class="skill-tag">Postman</span><span class="skill-tag">JMeter</span><span class="skill-tag">GitHub Actions</span><span class="skill-tag">Prometheus</span><span class="skill-tag">Grafana</span><span class="skill-tag">Zipkin</span><span class="skill-tag">ELK Stack</span></div></div>
-<div class="skill-category"><h3>Backend and Systems Concepts</h3><div class="skill-items"><span class="skill-tag">REST APIs</span><span class="skill-tag">Microservices</span><span class="skill-tag">Distributed Systems</span><span class="skill-tag">Event-Driven Architecture</span><span class="skill-tag">Idempotency</span><span class="skill-tag">Transactional Outbox</span><span class="skill-tag">Rate Limiting</span><span class="skill-tag">Distributed Locks</span><span class="skill-tag">Circuit Breakers</span><span class="skill-tag">Observability</span><span class="skill-tag">Load Testing</span></div></div>
-<div class="skill-category"><h3>AI and Agent Workflows</h3><div class="skill-items"><span class="skill-tag">Claude Code</span><span class="skill-tag">AI Agents</span><span class="skill-tag">Semantic Image Retrieval</span></div></div>
-            </div>
-        </section>
-
-        <section id="experience">
-            <h2>Experiences</h2>
-            <p class="section-subtitle">Professional Journey</p>
-            <div class="section-grid">
-                <div class="experience-item">
-                    <div class="exp-header">
-                        <div>
-                            <div class="exp-title"><a href="#experience" target="_blank" rel="noopener noreferrer">ZeTheta Algorithms Pvt. Ltd.</a> Software Engineer Intern</div>
-                            <div class="exp-type">Remote</div>
-                        </div>
-                        <div class="exp-date">Jul 2026 - Sep 2026</div>
-                    </div>
-                    <ul class="exp-list"><li>Built a 3-tier transaction matching engine (exact, fuzzy and rule-based) that reconciled 1,000+ records with an 89% match rate.</li><li>Deployed a Kafka-based fraud detection pipeline with rule-based risk scoring that analyses each transaction in under 100ms.</li><li>Modelled a 50-shard database topology from throughput math to sustain 12,000+ TPS, replacing an initial 4-shard estimate that was too low.</li><li>Secured an Open Banking API Gateway covering 20+ OpenAPI specifications, with OAuth 2.0 authentication and consent management.</li></ul>
-                </div>
-                <div class="experience-item">
-                    <div class="exp-header">
-                        <div>
-                            <div class="exp-title"><a href="#experience" target="_blank" rel="noopener noreferrer">FlyRank AI</a> Backend AI Engineer Intern</div>
-                            <div class="exp-type">Remote</div>
-                        </div>
-                        <div class="exp-date">Jul 2026 - Aug 2026</div>
-                    </div>
-                    <ul class="exp-list"><li>Built a multi-tenant lead capture platform with rate-limited REST APIs and Redis caching that serves 100+ tenants at 1,000+ requests a minute.</li><li>Designed an AI semantic image retrieval pipeline with BullMQ job queues, which cut inference latency by 45% across 10K+ images.</li><li>Built a distributed campaign scheduler that runs 5,000+ jobs a day with 99.9% reliability, using idempotent processing.</li><li>Implemented exactly-once Stripe webhook handling for a SaaS billing platform processing 10K+ events a month.</li></ul>
-                </div>
-            </div>
-        </section>
-
-        <section id="projects">
-            <h2>Projects</h2>
-            <p class="section-subtitle">Highlights from My Work</p>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <div class="project-name">Distributed Payment Gateway</div>
-                    <div class="project-tech"><span class="tech-badge">Java</span><span class="tech-badge">Spring Boot</span><span class="tech-badge">Kafka</span><span class="tech-badge">PostgreSQL</span><span class="tech-badge">Redis</span><span class="tech-badge">Kubernetes</span></div>
-                    <div class="project-desc"><ul><li>Built a production-grade payment gateway supporting Card, UPI, Net Banking and Wallet through pluggable Strategy-pattern adapters. JMeter tests on Kubernetes validated it at 10,000 TPS.</li><li>Built a webhook delivery engine with HMAC-SHA256 signing, 7-attempt exponential backoff and DLQ replay, plus a Spring Batch nightly settlement engine.</li><li>Used SAGA with a transactional outbox for zero message loss, Resilience4J circuit breakers, and Redis SETNX idempotency to prevent double charges.</li></ul></div>
-                    <div class="project-links"><a href="https://github.com/amiya-09" class="project-link" target="_blank" rel="noopener noreferrer">Github</a></div>
-                </div>
-                <div class="project-card">
-                    <div class="project-name">RentFlo</div>
-                    <div class="project-tech"><span class="tech-badge">React</span><span class="tech-badge">TypeScript</span><span class="tech-badge">Express</span><span class="tech-badge">PostgreSQL</span><span class="tech-badge">Prisma</span><span class="tech-badge">Redis</span><span class="tech-badge">BullMQ</span></div>
-                    <div class="project-desc"><ul><li>Built a property management platform that automates tenant onboarding, leases, rent collection and maintenance for 100+ tenants.</li><li>Designed a PostgreSQL schema with 15+ entities and used Redis caching to keep responses under 200ms with 500+ concurrent users.</li><li>Secured 40+ REST APIs with JWT and role-based access control.</li></ul></div>
-                    <div class="project-links"><a href="https://github.com/amiya-09" class="project-link" target="_blank" rel="noopener noreferrer">Github</a></div>
-                </div>
-                <div class="project-card">
-                    <div class="project-name">DevTinder</div>
-                    <div class="project-tech"><span class="tech-badge">React</span><span class="tech-badge">Node.js</span><span class="tech-badge">Express</span></div>
-                    <div class="project-desc"><ul><li>A Tinder-style app where developers find and connect with each other. It has a React frontend and a Node.js/Express backend.</li></ul></div>
-                    <div class="project-links"><a href="https://github.com/amiya-09" class="project-link" target="_blank" rel="noopener noreferrer">Github</a></div>
-                </div>
-                <div class="project-card">
-                    <div class="project-name">Terms</div>
-                    <div class="project-tech"><span class="tech-badge">Hackathon</span><span class="tech-badge">PayPal AI</span><span class="tech-badge">Flip the Switch</span></div>
-                    <div class="project-desc"><ul><li>Team project built for the Flip the Switch and PayPal AI hackathons.</li></ul></div>
-                    <div class="project-links"><a href="https://github.com/amiya-09" class="project-link" target="_blank" rel="noopener noreferrer">Github</a></div>
-                </div>
-                <div class="project-card">
-                    <div class="project-name">Blast Radius</div>
-                    <div class="project-tech"><span class="tech-badge">Hackathon</span><span class="tech-badge">PayPal AI</span><span class="tech-badge">Flip the Switch</span></div>
-                    <div class="project-desc"><ul><li>Team project built for the Flip the Switch and PayPal AI hackathons.</li></ul></div>
-                    <div class="project-links"><a href="https://github.com/amiya-09" class="project-link" target="_blank" rel="noopener noreferrer">Github</a></div>
-                </div>
-                <div class="project-card">
-                    <div class="project-name">NetflixGPT</div>
-                    <div class="project-tech"><span class="tech-badge">React</span><span class="tech-badge">AI</span></div>
-                    <div class="project-desc"><ul><li>A Netflix-inspired movie browser where you can search for titles in plain language with AI help.</li></ul></div>
-                    <div class="project-links"><a href="https://github.com/amiya-09" class="project-link" target="_blank" rel="noopener noreferrer">Github</a></div>
-                </div>
-                <div class="project-card">
-                    <div class="project-name">YouTube Clone</div>
-                    <div class="project-tech"><span class="tech-badge">React</span></div>
-                    <div class="project-desc"><ul><li>A YouTube-style video browsing interface with a feed, search and watch pages.</li></ul></div>
-                    <div class="project-links"><a href="https://github.com/amiya-09" class="project-link" target="_blank" rel="noopener noreferrer">Github</a></div>
-                </div>
-                <div class="project-card">
-                    <div class="project-name">AI Sales CRM</div>
-                    <div class="project-tech"><span class="tech-badge">AI</span></div>
-                    <div class="project-desc"><ul><li>A CRM that uses AI to help manage leads and sales follow-ups.</li></ul></div>
-                    <div class="project-links"><a href="https://github.com/amiya-09" class="project-link" target="_blank" rel="noopener noreferrer">Github</a></div>
-                </div>
-                <div class="project-card">
-                    <div class="project-name">Cerebrix</div>
-                    <div class="project-tech"><span class="tech-badge">AI</span></div>
-                    <div class="project-desc"><ul><li>An AI-powered app.</li></ul></div>
-                    <div class="project-links"><a href="https://github.com/amiya-09" class="project-link" target="_blank" rel="noopener noreferrer">Github</a></div>
-                </div>
-                <div class="project-card">
-                    <div class="project-name">Placement Cold Email Agent</div>
-                    <div class="project-tech"><span class="tech-badge">AI Agent</span></div>
-                    <div class="project-desc"><ul><li>An AI agent that writes and sends personalised cold emails for placement outreach.</li></ul></div>
-                    <div class="project-links"><a href="https://github.com/amiya-09" class="project-link" target="_blank" rel="noopener noreferrer">Github</a></div>
-                </div>
-                <div class="project-card">
-                    <div class="project-name">Expense Splitter</div>
-                    <div class="project-tech"><span class="tech-badge">Full Stack</span></div>
-                    <div class="project-desc"><ul><li>Splits shared expenses within a group and works out who owes whom.</li></ul></div>
-                    <div class="project-links"><a href="https://github.com/amiya-09" class="project-link" target="_blank" rel="noopener noreferrer">Github</a></div>
-                </div>
-            </div>
-        </section>
-
-        <section id="positions">
-            <h2>Positions of Responsibility</h2>
-            <p class="section-subtitle">Leadership Roles</p>
+        <section id="positions" aria-labelledby="h-pos">
+            <h2 id="h-pos">Positions of Responsibility</h2>
+            <p class="section-subtitle">Leadership</p>
             <div class="section-grid">
                 <div class="position-item">
                     <div class="position-header">
-                        <div class="position-title">Sponsorship Head &amp; Creative Head, Plinth 2026</div>
-                        <div class="position-date">Aug 2025 - Feb 2026</div>
+                        <div class="position-title">Sponsorship Head &amp; Creative Head, Plinth 2026 (LNMIIT)</div>
+                        <div class="position-date">Aug 2025 – Feb 2026</div>
                     </div>
                     <ul class="position-list">
-                        <li>Led a team of 10 designers and editors for the branding of LNMIIT's annual techno-management fest.</li>
-                        <li>Secured 5+ sponsors worth over INR 1 lakh, strengthening the fest's sponsorship portfolio.</li>
-                        <li>Created marketing creatives and promotional videos, and contributed to the official fest website for 10,000+ attendees.</li>
+                        <li>Led a team of 10 designers and editors on branding for LNMIIT&#39;s annual techno-management fest.</li>
+                        <li>Secured 5+ sponsors worth over INR 1 lakh.</li>
+                        <li>Created marketing creatives and promo videos, and contributed to the fest website for 10,000+ attendees.</li>
                     </ul>
                 </div>
             </div>
@@ -1127,7 +1249,7 @@
     </main>
 
     <footer>
-        <p>2026 Amiya Singh. All rights reserved.</p>
+        <p>© 2026 Amiya Singh · <a href="mailto:singhamiya9@gmail.com">singhamiya9@gmail.com</a> · <a href="https://github.com/amiya-09" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://www.linkedin.com/in/singhamiy" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
     </footer>
 
     <script>
